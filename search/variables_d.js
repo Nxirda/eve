@@ -1,0 +1,28 @@
+var searchData=
+[
+  ['na_5f_0',['na_',['../group__eve__simd__types.html#ga11b65eff854b205c9f9ef8dbd559bb9b',1,'eve']]],
+  ['nan_1',['nan',['../group__eve__core__constants.html#ga34b67924fa53bec83dfc96b51bd8fe56',1,'eve']]],
+  ['nb_5fvalues_2',['nb_values',['../group__eve__core__internal.html#ga6a445739414b920ec65978c6bbc5b315',1,'eve']]],
+  ['nbmantissabits_3',['nbmantissabits',['../group__eve__core__constants.html#gab41a973941d389c6f72a75c0c67cf0aa',1,'eve']]],
+  ['nearest_4',['nearest',['../group__eve__core__arithmetic.html#ga9494e74cb1634270c09e2b12d1ca6eb2',1,'eve']]],
+  ['negabsmax_5',['negabsmax',['../group__eve__core__arithmetic.html#ga56d748dd6c74b235bc2aaad77391c9ac',1,'eve']]],
+  ['negabsmin_6',['negabsmin',['../group__eve__core__arithmetic.html#gabe2d9f7bc95472170c85bd1e9437cb45',1,'eve']]],
+  ['negate_7',['negate',['../group__eve__core__arithmetic.html#ga204db0b8c77052a8a3eadc039abb2e73',1,'eve']]],
+  ['negatenz_8',['negatenz',['../group__eve__core__arithmetic.html#ga250e72507a1740ed75af67f72fc47d90',1,'eve']]],
+  ['negmaxabs_9',['negmaxabs',['../group__eve__core__arithmetic.html#ga7ab645c942cb4745b4f50947e2526527',1,'eve']]],
+  ['negminabs_10',['negminabs',['../group__eve__core__arithmetic.html#gabcdcf0169de90c64260492e8d2300bde',1,'eve']]],
+  ['neville_11',['neville',['../group__eve__core__arithmetic.html#ga9410b950085a4299478368cdc4864e58',1,'eve']]],
+  ['newton_12',['newton',['../group__eve__polynomial.html#ga25250a7749320a35fdf49821e75124fa',1,'eve']]],
+  ['next_13',['next',['../group__eve__core__internal.html#gad1c0d7b11ba73f9ea7f39864166d7fb4',1,'eve']]],
+  ['nextafter_14',['nextafter',['../group__eve__core__internal.html#ga3b419a68a0b99756c3138528b7db9941',1,'eve']]],
+  ['nextint_15',['nextint',['../group__eve__core__internal.html#gac2a2df9c3159d70e5e580c008fdeb66c',1,'eve']]],
+  ['no_5faligning_16',['no_aligning',['../group__eve__algo__no__aligning.html#ga07dd1178b2904dc377069bc34452a84e',1,'eve::algo']]],
+  ['no_5ftraits_17',['no_traits',['../group__eve__algo__no__traits.html#ga77a2e8162b8d11c1940d9af7febe6b05',1,'eve::algo']]],
+  ['no_5funrolling_18',['no_unrolling',['../group__eve__algo__no__unrolling.html#ga0d4b9be2485537d9328218378c918107',1,'eve::algo']]],
+  ['none_19',['none',['../group__eve__core__reduction.html#ga6c3f7d70fe96da70a69c2139a7c325ea',1,'eve']]],
+  ['none_5fof_20',['none_of',['https://jfalcou.github.io/kumi/group__kumi__none__of.html#ga26e030c97733248f67dd2c8fbf527602',1,'kumi::none_of'],['https://jfalcou.github.io/kumi/group__kumi__none__of.html#ga26e030c97733248f67dd2c8fbf527602',1,'kumi::none_of'],['../group__eve__algos.html#ga0bd36eeeef22153e10757aae05e6a032',1,'eve::algo::none_of']]],
+  ['npos_21',['npos',['https://jfalcou.github.io/kumi/namespacekumi.html#a864eeb606afbe8cb4df27a765e0411c9',1,'kumi']]],
+  ['nth_5fprime_22',['nth_prime',['../group__eve__combinatorial.html#ga07a4c4bd17dd7be0c16010a39d9d9d93',1,'eve']]],
+  ['nthroot_23',['nthroot',['../group__eve__math__exp.html#ga9cf7e798d0bd35ae16a3588021c871e7',1,'eve']]],
+  ['numeric_24',['numeric',['../group__eve__core__decorators.html#ga493e4e10b2fd953a22f9e08305820ab3',1,'eve']]]
+];

@@ -1,0 +1,183 @@
+<!-- HTML header for doxygen 1.9.5-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>E.V.E: SIMD Algorithms</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="godbolt.js"></script>
+<script type="text/javascript" src="fragment.js"></script>
+<script type="text/javascript" src="paragraph.js"></script>
+<script type="text/javascript" src="copacabana.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  SendToGodbolt.init()
+  Copacabana.hideImplementationDefined()
+  Copacabana.labelParagraphs()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+  $(function() { init_search(); });
+</script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<a href="https://github.com/jfalcou/eve" class="github-corner" title="View source on GitHub" target="_blank">
+    <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a><style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- BEGIN TITLEAREA-->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr  style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectalign">
+   <div id="projectname">E.V.E
+   </div>
+   <div id="projectbrief">v2023.02.15</div>
+  </td>
+ </tr>
+   <tr><td colspan="2" style="padding: 20px 0px 0px 0px;">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('algo_rationale.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">SIMD Algorithms </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="md__2____w_2eve_2eve_2doc_2internals_2algo"></a></p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
+General Principles</h1>
+<p>SIMD algorithms are complex to design, implement and tests as a lot of care has to be put into details like correct tail handling, alignment handling or unrolling.</p>
+<p><b>EVE</b>'s algorithms and views module is designed to simplify such design while:</p>
+<ul>
+<li>Providing at least 90% of maximum possible performance easily achievable.</li>
+<li>Making simple tasks reasonably simple.</li>
+<li>Supporting a tiered structure to enable reuse</li>
+<li>Providing customization options for handling extreme optimizations and corner cases.</li>
+</ul>
+<p>All those features are usable through generic interfaces to allow for reuse of similar loops structure at the cost of some idiosyncrasies.</p>
+<p>For an in-depth discussion about those issues, you can take a look at the Algorithms section of our <a href="https://www.youtube.com/embed/WZGNCPBMInI?t=1412">CppCon talk</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
+Basic Components</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
+Reusable loops</h2>
+<p>Many algorithms require some form of <span class="tt">while(f != l)</span> loop. However, with SIMD, even this simple operation is non trivial. <b>EVE</b> algorithm building-blocks provide implementation for the most frequent loop structures. Those loops can then customized and reused without having to care about the actual range type used. For example, eve::mismatch is implemented as a customized call to eve::find.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
+Ranges or Iterators</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md48"></a>
+General concepts</h3>
+<p>Iterators are more fundamental than ranges. However, ranges can have some extra information like, for example, that instead of <span class="tt">begin()</span> it has <span class="tt">aligned_begin()</span> and the algorithm can use that. So the interfaces are <span class="tt">range</span> based. We don't generally accept <span class="tt">iterator</span> in interfaces just because it increases the maintenance. The eve::algo::as_range can be used to turn iterators pair into a <b>EVE</b> compatible range.</p>
+<p>One case where it can be very awkward to use ranges instead of iterators is in multi-range algorithms , like <span class="tt">transform_to</span>. In this case, unless we have some reason no to, we allow for passing anything that zips to <span class="tt">range</span>, i.e. <span class="tt">range</span>, <span class="tt">iterator</span> or <span class="tt">iterator</span>,<span class="tt">range</span>. Exceptions are documented and have <span class="tt">static_assert</span>s that will tell you it's not supported.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
+Relaxed concepts</h3>
+<p>Many things that we want to accept in the interfaces as <span class="tt">range</span> and/or <span class="tt">iterator</span> are not ideal for writing code against. We also need to strip things like <span class="tt">vector::iterator</span> to pointers. What also we want is to associate a <span class="tt">width</span> with <span class="tt">iterator</span>.</p>
+<p>This is why we have two layers: <span class="tt"><a class="el" href="structrelaxed__range.html" title="Any class that has begin/end and end is a relaxed_sentinel_for begin. User can customize preprocess_r...">relaxed_range</a></span>/<span class="tt"><a class="el" href="structrelaxed__iterator.html" title="anything that can be reasonably converted to an iterator: std::contigious_iterator,...">relaxed_iterator</a></span> and <span class="tt">iterator</span>. There are a few things that <span class="tt">relaxed_*</span> should be able to do but the main one is <span class="tt">preprocess_range(traits, f, l)</span> which returns enhanced <span class="tt">traits</span> and <span class="tt">iterator</span> pair.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md50"></a>
+Customization</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md51"></a>
+Algorithms traits</h2>
+<p><b>EVE</b> allows to customize algorithms with traits. Traits are passed via <span class="tt">[]</span> and can be combined.</p>
+<p>The more common ones are:</p>
+<ul>
+<li><span class="tt">no_aliging</span> - stop aligning data accesses</li>
+<li><span class="tt">unroll&lt;N&gt;</span> - unroll N times (1 for no unrolling).</li>
+<li><span class="tt">force_width&lt;N&gt;</span> - force how many elements in per step to process, needed for writing code dealing with intrinsics.</li>
+</ul>
+<p>The values used by default are documented by algorithm. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.8.20-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+  </ul>
+</div>
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</body>
+</html>

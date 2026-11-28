@@ -1,0 +1,231 @@
+<!-- HTML header for doxygen 1.9.5-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>E.V.E: SIMD related types</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="godbolt.js"></script>
+<script type="text/javascript" src="fragment.js"></script>
+<script type="text/javascript" src="paragraph.js"></script>
+<script type="text/javascript" src="copacabana.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  SendToGodbolt.init()
+  Copacabana.hideImplementationDefined()
+  Copacabana.labelParagraphs()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+  $(function() { init_search(); });
+</script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<a href="https://github.com/jfalcou/eve" class="github-corner" title="View source on GitHub" target="_blank">
+    <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a><style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- BEGIN TITLEAREA-->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr  style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectalign">
+   <div id="projectname">E.V.E
+   </div>
+   <div id="projectbrief">v2023.02.15</div>
+  </td>
+ </tr>
+   <tr><td colspan="2" style="padding: 20px 0px 0px 0px;">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('group__eve__simd__types.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#func-members">Functions</a> &#124;
+<a href="#var-members">Variables</a>  </div>
+  <div class="headertitle"><div class="title">SIMD related types <div class="ingroups"><a class="el" href="group__eve__simd.html">EVE</a></div></div></div>
+</div><!--header-->
+<div class="contents">
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>SIMD related types. </p>
+<p>Types and functions wrappers for SIMD registers and related operations</p>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:eve_3A_3Alanes_5Ft_3C_20Width_20_3E" id="r_eve_3A_3Alanes_5Ft_3C_20Width_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structeve_1_1lanes__t.html">eve::lanes_t&lt; Width &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SIMD register width type.  <a href="structeve_1_1lanes__t.html#details">More...</a><br /></td></tr>
+<tr class="memitem:eve_3A_3Apattern_5Ft_3C_20I_20_3E" id="r_eve_3A_3Apattern_5Ft_3C_20I_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structeve_1_1pattern__t.html">eve::pattern_t&lt; I &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shuffling pattern.  <a href="structeve_1_1pattern__t.html#details">More...</a><br /></td></tr>
+<tr class="memitem:eve_3A_3Alogical_3C_20T_20_3E" id="r_eve_3A_3Alogical_3C_20T_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structeve_1_1logical_3_01T_01_4.html">eve::logical&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wrapper for SIMD compatible logical types.  <a href="structeve_1_1logical_3_01T_01_4.html#details">More...</a><br /></td></tr>
+<tr class="memitem:eve_3A_3Alogical_3C_20wide_3C_20Type_2C_20Width_20_3E_20_3E" id="r_eve_3A_3Alogical_3C_20wide_3C_20Type_2C_20Width_20_3E_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structeve_1_1logical_3_01wide_3_01Type_00_01Width_01_4_01_4.html">eve::logical&lt; wide&lt; Type, Width &gt; &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wrapper for SIMD registers holding logical types with compile-time size.  <a href="structeve_1_1logical_3_01wide_3_01Type_00_01Width_01_4_01_4.html#details">More...</a><br /></td></tr>
+<tr class="memitem:eve_3A_3Atop_5Fbits_3C_20Logical_20_3E" id="r_eve_3A_3Atop_5Fbits_3C_20Logical_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structeve_1_1top__bits.html">eve::top_bits&lt; Logical &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The cheapest to get bitset for simd logical.  <a href="structeve_1_1top__bits.html#details">More...</a><br /></td></tr>
+<tr class="memitem:eve_3A_3Awide_3C_20Type_2C_20Width_20_3E" id="r_eve_3A_3Awide_3C_20Type_2C_20Width_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structeve_1_1wide.html">eve::wide&lt; Type, Width &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wrapper for SIMD registers.  <a href="structeve_1_1wide.html#details">More...</a><br /></td></tr>
+<tr class="memitem:eve_3A_3Afloat16_5Ft" id="r_eve_3A_3Afloat16_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structeve_1_1float16__t.html">eve::float16_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">IEEE 754 binary16 floating-point type.  <a href="structeve_1_1float16__t.html#details">More...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:gac5136bc5e82492ae3d998e2270162c8c" id="r_gac5136bc5e82492ae3d998e2270162c8c"><td class="memTemplParams" colspan="2"><a id="gac5136bc5e82492ae3d998e2270162c8c" name="gac5136bc5e82492ae3d998e2270162c8c"></a>
+template&lt;plain_scalar_value T&gt; </td></tr>
+<tr class="memitem:gac5136bc5e82492ae3d998e2270162c8c template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>eve::max_native_logical</b> = logical&lt;<a class="el" href="structeve_1_1wide.html">wide</a>&lt;T, max_native_width_v&lt;T&gt;&gt;&gt;</td></tr>
+<tr class="memdesc:gac5136bc5e82492ae3d998e2270162c8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The widest eve::logical of <span class="tt">T</span> that fits in a single native register. Can be wider than <span class="tt">eve::logical&lt;<a class="el" href="structeve_1_1wide.html" title="Wrapper for SIMD registers.">eve::wide</a>&lt;T&gt;&gt;</span>, see <a class="el" href="freqscale.html" title="Frequency Scaling.">Frequency Scaling</a>. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga3ef907b27509bf214214e68e2b220bf7" id="r_ga3ef907b27509bf214214e68e2b220bf7"><td class="memTemplParams" colspan="2"><a id="ga3ef907b27509bf214214e68e2b220bf7" name="ga3ef907b27509bf214214e68e2b220bf7"></a>
+template&lt;arithmetic_scalar_value T, arithmetic_scalar_value U, width_type Width&gt; </td></tr>
+<tr class="memitem:ga3ef907b27509bf214214e68e2b220bf7 template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><b>eve::operator==</b> (logical&lt; <a class="el" href="structeve_1_1wide.html">wide</a>&lt; T, Width &gt; &gt; a, logical&lt; <a class="el" href="structeve_1_1wide.html">wide</a>&lt; U, Width &gt; &gt; b) noexcept -&gt; decltype(<a class="el" href="group__eve__core__predicates.html#ga3d2da74d0f6d2327e8dfd4cc109a96b0">is_equal</a>(a, b))</td></tr>
+<tr class="memdesc:ga3ef907b27509bf214214e68e2b220bf7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Element-wise equality comparison of two eve::logical. <br /></td></tr>
+<tr class="memitem:ga85bb6815a19a31da7c066eff02b0fe51" id="r_ga85bb6815a19a31da7c066eff02b0fe51"><td class="memTemplParams" colspan="2"><a id="ga85bb6815a19a31da7c066eff02b0fe51" name="ga85bb6815a19a31da7c066eff02b0fe51"></a>
+template&lt;arithmetic_scalar_value T, arithmetic_scalar_value U, width_type Width&gt; </td></tr>
+<tr class="memitem:ga85bb6815a19a31da7c066eff02b0fe51 template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><b>eve::operator!=</b> (logical&lt; <a class="el" href="structeve_1_1wide.html">wide</a>&lt; T, Width &gt; &gt; a, logical&lt; <a class="el" href="structeve_1_1wide.html">wide</a>&lt; U, Width &gt; &gt; b) noexcept -&gt; decltype(<a class="el" href="group__eve__core__predicates.html#ga005f052be0bb62e30b57c344c3b2fb73">is_not_equal</a>(a, b))</td></tr>
+<tr class="memdesc:ga85bb6815a19a31da7c066eff02b0fe51"><td class="mdescLeft">&#160;</td><td class="mdescRight">Element-wise inequality comparison of two eve::logical. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:gac7804356acd87a6000ca3eca9787ff10" id="r_gac7804356acd87a6000ca3eca9787ff10"><td class="memTemplParams" colspan="2">template&lt;width_type Width&gt; </td></tr>
+<tr class="memitem:gac7804356acd87a6000ca3eca9787ff10 template"><td class="memItemLeft">constexpr width_type&#160;</td><td class="memItemRight"><a class="el" href="#gac7804356acd87a6000ca3eca9787ff10">eve::fixed</a> = Width</td></tr>
+<tr class="memitem:ga11b65eff854b205c9f9ef8dbd559bb9b" id="r_ga11b65eff854b205c9f9ef8dbd559bb9b"><td class="memItemLeft"><a id="ga11b65eff854b205c9f9ef8dbd559bb9b" name="ga11b65eff854b205c9f9ef8dbd559bb9b"></a>
+constexpr std::ptrdiff_t&#160;</td><td class="memItemRight"><b>eve::na_</b> = -1</td></tr>
+<tr class="memdesc:ga11b65eff854b205c9f9ef8dbd559bb9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tag for zeroing swizzle index. <br /></td></tr>
+<tr class="memitem:gab6c3c30138d82ef45b1bbcf9e65145d4" id="r_gab6c3c30138d82ef45b1bbcf9e65145d4"><td class="memItemLeft"><a id="gab6c3c30138d82ef45b1bbcf9e65145d4" name="gab6c3c30138d82ef45b1bbcf9e65145d4"></a>
+constexpr std::ptrdiff_t&#160;</td><td class="memItemRight"><b>eve::we_</b> = -2</td></tr>
+<tr class="memdesc:gab6c3c30138d82ef45b1bbcf9e65145d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tag for indicating to a shuffle that the value doesn't matter. <br /></td></tr>
+<tr class="memitem:ga61c6484edbe5ceb7f92946bc798802dd" id="r_ga61c6484edbe5ceb7f92946bc798802dd"><td class="memTemplParams" colspan="2"><a id="ga61c6484edbe5ceb7f92946bc798802dd" name="ga61c6484edbe5ceb7f92946bc798802dd"></a>
+template&lt;std::ptrdiff_t... I&gt; </td></tr>
+<tr class="memitem:ga61c6484edbe5ceb7f92946bc798802dd template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><b>eve::pattern</b> = <a class="el" href="structeve_1_1pattern__t.html">pattern_t</a>&lt;I...&gt;{}</td></tr>
+<tr class="memdesc:ga61c6484edbe5ceb7f92946bc798802dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generate a shuffling pattern. <br /></td></tr>
+<tr class="memitem:ga93a75b9a7e3983b876e94a6d5777271a" id="r_ga93a75b9a7e3983b876e94a6d5777271a"><td class="memTemplParams" colspan="2"><a id="ga93a75b9a7e3983b876e94a6d5777271a" name="ga93a75b9a7e3983b876e94a6d5777271a"></a>
+template&lt;typename Type&gt; </td></tr>
+<tr class="memitem:ga93a75b9a7e3983b876e94a6d5777271a template"><td class="memItemLeft">constexpr width_type&#160;</td><td class="memItemRight"><b>eve::width_v&lt; logical&lt; Type &gt; &gt;</b> = width_v&lt;Type&gt;</td></tr>
+<tr class="memdesc:ga93a75b9a7e3983b876e94a6d5777271a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The width of a logical is the width of the type it wraps. <br /></td></tr>
+</table>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="gac7804356acd87a6000ca3eca9787ff10" name="gac7804356acd87a6000ca3eca9787ff10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac7804356acd87a6000ca3eca9787ff10">&#9670;&#160;</a></span>fixed</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;width_type Width&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">width_type eve::fixed = Width</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Deprecated spelling of a width. Pass the width itself: <a class="el" href="structeve_1_1wide.html" title="Wrapper for SIMD registers.">wide&lt;T, 4&gt;</a> rather than <a class="el" href="structeve_1_1wide.html" title="Wrapper for SIMD registers.">wide&lt;T, fixed&lt;4&gt;&gt;</a>. </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.8.20-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+  </ul>
+</div>
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</body>
+</html>
